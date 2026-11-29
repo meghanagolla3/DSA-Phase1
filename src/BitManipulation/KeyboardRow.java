@@ -24,10 +24,10 @@ public class KeyboardRow {
             h1.put(i, s3.charAt(i));
         }
 
-        for(int i = 0; i< s.length; i++){
-            String n = s[i];
-            if()
-        }//dsa arrays complete
+//        for(int i = 0; i< s.length; i++){
+//            String n = s[i];
+//            if()
+//        }//dsa arrays complete
 
 
     }
