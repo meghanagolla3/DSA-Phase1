@@ -7,31 +7,42 @@ public class MaxAvg {
         System.out.println(maxAvg(nums, k));
     }
     public static double maxAvg(int[] nums, int k){
-        int start =0;
-        int end =0;
-        double sum =0;
-        double avg =0;
-        double maxAvg = 0;
-        int count =0;
-        while(end <= nums.length-1){
-            sum += nums[end];
-            count ++;
-            if(count == k){
-                avg = sum / k;
-
-
-                start++;
-                end = start;
-                count=0;
-                sum =0;
-                continue;
-            }
-            maxAvg = Math.max(avg,maxAvg);
-            if(avg < 0) return avg;
-            end++;
-
-
+//        int start =0;
+//        int end =0;
+//        double sum =0;
+//        double avg =0;
+//        double maxAvg = 0;
+//        int count =0;
+//        while(end <= nums.length-1){
+//            sum += nums[end];
+//            count ++;
+//            if(count == k){
+//                avg = sum / k;
+//
+//
+//                start++;
+//                end = start;
+//                count=0;
+//                sum =0;
+//                continue;
+//            }
+//            maxAvg = Math.max(avg,maxAvg);
+//            if(avg < 0) return avg;
+//            end++;
+//
+//
+//        }
+        int windowSum = 0;
+        for(int i =0; i<k; i++){
+            windowSum += nums[i];
         }
-        return maxAvg;
+        int maxAvg = windowSum;
+        for(int i=k; i<nums.length; i++){
+            windowSum+= nums[i];
+            windowSum -= nums[i-k];
+            maxAvg = Math.max(maxAvg,windowSum);
+        }
+
+        return (double) maxAvg/k;
     }
 }
