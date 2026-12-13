@@ -2,7 +2,7 @@ package Arrays.PrefixSum;
 
 public class pivot {
     public static void main(String[] args) {
-        int[] nums = new int[]{1, 7, 3, 6, 5, 6};
+        int[] nums = new int[]{1,-1,4};
         System.out.println(pivotIndex(nums));
     }
     public static int pivotIndex(int[] nums){
