@@ -6,26 +6,19 @@ public class SumOdd {
         System.out.println(sumOdd(arr));
     }
     public static int sumOdd(int[] nums){
+        int result =0;
+        int n = nums.length;
         int j=0;
-        int totalSum =0;
-        int sum =0;
-        int arrSum =0;
-        if(nums.length%2 !=0){
-            for(int i=0; i< nums.length; i++){
-                arrSum += nums[i];
-            }
-        }
         int i=0;
-        while(j < nums.length ){
-            if((j-i+1) % 2 !=0 || j-i < nums.length/2 ){
-                sum += nums[j];
-                j++;
-            }else {
-                totalSum += sum;
-                sum -= nums[i];
+        while(i<= n-1){
+            if(j-i+1 % 2 !=0){
+                result += nums[i] * (i+1) * (n - i);
                 i++;
             }
+            if(j-i+1 >= i){
+                j++;
+            }
         }
-        return totalSum+arrSum+sum;
+        return result;
     }
 }
