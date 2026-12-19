@@ -9,15 +9,8 @@ public class SumOdd {
         int result =0;
         int n = nums.length;
         int j=0;
-        int i=0;
-        while(i<= n-1){
-            if(j-i+1 % 2 !=0){
-                result += nums[i] * (i+1) * (n - i);
-                i++;
-            }
-            if(j-i+1 >= i){
-                j++;
-            }
+        for(int i=0; i< nums.length; i++){
+            result += nums[i]*(((i+1) * (n - i)+1)/2);
         }
         return result;
     }
