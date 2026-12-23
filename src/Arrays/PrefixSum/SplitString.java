@@ -6,25 +6,21 @@ public class SplitString {
         System.out.println(splitString(s));
     }
     public static int splitString(String s){
-        int totalSum = Integer.parseInt(s);
-        int r ;
-        int sum = 0;
-        while(totalSum>0){
-            r = totalSum%10;
-            sum += r;
-            totalSum = totalSum/10;
-        }
-        int ans =0;
-
-        for(int i =0; i < s.length(); i++){
-            int zeroes = 0;
-            sum = sum - s.charAt(i);
-            if(s.charAt(i) == 0){
-                zeroes++;
+        int zeroes =0;
+        int ones =0;
+        int ans=0;
+        for(int i=0; i< s.length(); i++){
+            if(s.charAt(i) == '1'){
+                ones++;
             }
-
-            ans = Math.max(sum + zeroes, ans);
-
+        }
+        for(int i=0; i< s.length()-1; i++){
+            if(s.charAt(i) =='0'){
+                zeroes++;
+            }else{
+                ones--;
+            }
+            ans = Math.max(zeroes +ones,ans);
 
         }
         return ans;
