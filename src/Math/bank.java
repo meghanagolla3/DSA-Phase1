@@ -6,20 +6,18 @@ public class bank {
         System.out.println(leetBank(n));
     }
     public static int leetBank(int n){
-        int count =0;
-        int some =1;
-        int track =1;
-        for(int i =1; i<=n; i++){
-            count += some;
-            if(track ==7){
-                some = some-5;
-                track=0;
-            }
-
-            some++;
-            track++;
-
+        int remainingDays = n%7;
+        int totalWeeks = n/7;
+        int weeksTotal=0;
+        for(int i=1; i<= totalWeeks; i++){
+            weeksTotal += 21+(7*i);
         }
-        return count;
+        int start = totalWeeks + 1;
+        int remainingTotal =0;
+        for(int i =0; i< remainingDays; i++){
+            remainingTotal += start;
+            start++;
+        }
+        return weeksTotal+remainingTotal;
     }
 }
