@@ -1,10 +1,11 @@
 package Math;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class GoodPair {
     public static void main(String[] args) {
-        int[] nums = new int[]{2,2,1};
+        int[] nums = new int[]{1,2,3,1,1,3};
         System.out.println(goodPair(nums));
     }
     public static int goodPair(int[] nums){
@@ -13,8 +14,8 @@ public class GoodPair {
             map.put(nums[i], map.getOrDefault(nums[i],0)+1);
         }
         int count =0;
-        for(int i=0; i<map.size(); i++){
-            int n = map.get(map.get(i));
+        for(Map.Entry<Integer, Integer> entry : map.entrySet()){
+            int n = entry.getValue();
             count += n*(n-1)/2;
         }
         return count;
